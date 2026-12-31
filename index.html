@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordrise · IELTS 3000</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true">
+          <circle cx="20" cy="12" r="8.5" fill="#ffaf60"/>
+          <path d="M1 9Q12 10 19 18V34Q12 26 1 25Z" fill="#527bfa"/>
+          <path d="M39 9Q28 10 21 18V34Q28 26 39 25Z" fill="#315de0"/>
+          <path d="M2 16Q11 17 19 25M38 16Q29 17 21 25" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+        Wordrise <span>IELTS 3000</span>
+      </div>
+      <button id="progress" aria-label="My progress">
+        <svg class="icon"><path d="M5 20V12M12 20V4M19 20V8" stroke-width="2.6"/></svg>
+        <span>My progress</span>
+      </button>
+      <button id="settings" aria-label="Settings">
+        <svg class="icon"><path d="m9.5 4 .6-2h3.8l.6 2 2.1 1.2 2.1-.5 1.9 3.2-1.5 1.7v2.8l1.5 1.7-1.9 3.2-2.1-.5-2.1 1.2-.6 2h-3.8l-.6-2-2.1-1.2-2.1.5-1.9-3.2 1.5-1.7V9.6L3.4 7.9l1.9-3.2 2.1.5z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button id="account" aria-haspopup="dialog">Sign in</button>
+    </div>
+  </header>
+  <main>
+    <p id="notice" role="status">Loading cards…</p>
+    <section id="study" aria-label="Flashcards" hidden>
+      <div class="row">
+        <button id="sets" aria-haspopup="dialog">
+          <svg class="icon"><use href="#grid"/></svg><span id="setName"></span>
+          <svg class="icon small"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span id="counter"></span>
+      </div>
+      <progress id="position" aria-label="Card position"></progress>
+      <div class="stack">
+        <div id="card">
+          <button id="surface" aria-label="Flip flashcard">
+            <span id="pos"></span>
+            <span id="content" aria-live="polite">
+              <strong id="word"></strong>
+              <span id="ipa"></span>
+              <span id="answer" hidden>
+                <strong id="meaning" lang="zh-Hant"></strong>
+                <span id="example"></span>
+                <span id="translation" lang="zh-Hant"></span>
+              </span>
+            </span>
+          </button>
+          <button id="listen" aria-label="Hear pronunciation" title="Hear pronunciation">
+            <svg class="icon"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8.5a5 5 0 0 1 0 7M18 5a9.5 9.5 0 0 1 0 14"/></svg>
+          </button>
+          <div id="summary" role="status" hidden>
+            <strong id="headline"></strong>
+            <span id="result"></span>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prev" aria-label="Previous card" title="Previous card (←)"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button id="flip" class="primary">
+          <svg class="icon"><path d="M7 6h10a5 5 0 0 1 5 5M7 2 3 6l4 4M17 18H7a5 5 0 0 1-5-5m15 1 4 4-4 4"/></svg>
+          Flip card <kbd>Space</kbd>
+        </button>
+        <button id="miss" aria-keyshortcuts="1" hidden><svg class="icon"><use href="#again"/></svg>Again <kbd aria-hidden="true">1</kbd></button>
+        <button id="got" aria-keyshortcuts="2" hidden><svg class="icon"><path d="m4 12 5 5L20 6"/></svg>Got it <kbd aria-hidden="true">2</kbd></button>
+        <button id="next" aria-label="Next card" title="Next card (→)"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button id="review" class="primary" hidden></button>
+        <button id="advance" hidden></button>
+      </div>
+      <div class="counts">
+        <span><b id="fresh"></b> New</span>
+        <span><b id="learning"></b> Learning</span>
+        <span><b id="known"></b> Known</span>
+      </div>
+    </section>
+  </main>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <div class="row">
+      <h2 id="libraryTitle">My progress</h2>
+      <form method="dialog"><button aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <p id="total"></p>
+    <div id="choices"></div>
+  </dialog>
+  <dialog id="options" aria-labelledby="optionsTitle">
+    <div class="row">
+      <h2 id="optionsTitle">Settings</h2>
+      <form method="dialog"><button aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <section class="profile" aria-label="Account">
+      <strong id="identity">Guest</strong>
+      <p id="syncStatus" role="status">Progress stays in this browser. Sign in to sync across devices.</p>
+      <button id="login" disabled>Sign in with Google</button>
+      <button id="importGuest" hidden>Import guest progress</button>
+    </section>
+    <p>Tap the card or press Space to flip. Use ← and → to browse. After flipping, press 1 for Again or 2 for Got it.</p>
+    <button id="reset">Restart this set</button>
+    <details>
+      <summary>About the words</summary>
+      <p>These sets follow a later study revision of the 3,000-word deck. Each card keeps its earlier count of reading and listening sections from <a href="https://github.com/yanboishere/ielts-mock/tree/c17fd2821e6e404570367537d46eb4d1d39f4ff3/data/bank/exams">60 Cambridge IELTS practice tests</a>. That count is not an official IELTS ranking, and the current set order is not that earlier ranking.</p>
+      <p>Adapted from <a href="https://github.com/designfuchen/word-atlas">Word Atlas contributors</a> — <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected and reordered entries, shortened them and added Traditional Chinese via OpenCC. Some examples and meanings were revised later. AI-generated examples and definitions may contain errors.</p>
+    </details>
+  </dialog>
+</body>
+</html>
