@@ -154,6 +154,10 @@ function showCard(card) {
   $("meaning").textContent = card.meaning;
   $("translation").textContent = card.translation;
   const match = card.example.match(new RegExp(`\\b${card.word}\\b`, "i"));
+  if (!match) {
+    $("example").textContent = card.example;
+    return;
+  }
   const mark = document.createElement("mark");
   mark.textContent = match[0];
   $("example").replaceChildren(card.example.slice(0, match.index), mark,
