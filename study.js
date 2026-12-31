@@ -41,7 +41,7 @@ export class Study {
   static fromOriginalOrder(saved, cards) {
     const study = new Study(saved);
     const original = study.#sets.flatMap(row => row.grades);
-    const reordered = cards.map(card => original[card.id]);
+    const reordered = cards.map(card => original[card.id] ?? null);
     study.#sets.forEach((row, i) => {
       row.grades = reordered.slice(i * SIZE, (i + 1) * SIZE);
       const first = row.grades.indexOf(null);

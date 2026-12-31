@@ -29,6 +29,11 @@ test("reading and listening frequency descends within and across sets", () => {
   assert.ok(cards[0].sections > cards.at(-1).sections);
 });
 
+test("a word added after the original deck stays unrated during migration", () => {
+  const migrated = Study.fromOriginalOrder(new Study().snapshot(), [{ id: 3000 }]);
+  assert.equal(migrated.snapshot().sets[0].grades[0], null);
+});
+
 test("the deck contains only the Traditional Chinese fields", () => {
   for (const card of cards) {
     assert.ok(!("simple" in card || "cn" in card), card.word);
