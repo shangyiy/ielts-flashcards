@@ -1,5 +1,6 @@
 import { SETS, SIZE, Study } from "./study.js";
 import { Sync } from "./sync.js";
+import { speak } from "./speech.js";
 
 const $ = id => document.getElementById(id);
 const key = "wordrise.ielts3000.v2";
@@ -268,14 +269,14 @@ function bind() {
     update();
   };
   $("listen").onclick = () => {
-    const voice = new SpeechSynthesisUtterance(cards[study.current.card].word);
-    voice.lang = "en-GB";
-    voice.rate = .9;
-    voice.onerror = e => {
-      if (!["interrupted", "canceled"].includes(e.error)) warn("Pronunciation unavailable on this device.");
-    };
-    speechSynthesis.cancel();
-    speechSynthesis.speak(voice);
+    speak(cards[study.current.card].word, {
+      synth: speechSynthesis,
+      session: navigator.audioSession,
+      Utterance: SpeechSynthesisUtterance,
+      onError: e => {
+        if (!["interrupted", "canceled"].includes(e.error)) warn("Pronunciation unavailable on this device.");
+      },
+    });
   };
   $("surface").onclick = $("flip").onclick = () => {
     back = !back;
